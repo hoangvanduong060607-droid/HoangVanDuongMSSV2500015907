@@ -1,0 +1,109 @@
+﻿@model VietLegacy.ViewModels.LoginViewModel
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VietLegacy</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <link rel="icon" type="image/png" href="/images/logo.png">
+        <link rel="stylesheet" type="text/css" href="/css/dangnhap.css"/>
+    <script src="/js/dangnhap.js"></script>
+        <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+        
+</head>
+<body>
+<header class="header">
+    <div class="brand">
+     <a href="/Home/Trangchu" alt="logo">
+     <img src="/images/logo.png" alt="logo">
+    <h4>VietLegacy</h4>
+    </a>
+    </div>
+<!--Menu-->
+    <nav class="nav">
+        <a href="/Home/Trangchu">Trang Chủ</a> 
+        <a href="/Home/Nam">Nam</a>
+        <a href="/Home/Nu">Nữ</a>
+        <a href="#">Phụ Kiện</a>
+        <a href="#">Thông Tin</a>
+    </nav>
+    <!--Đăng nhập-->
+    <div class="header-login">
+        <div class="search">
+            <input placeholder="Tìm Kiếm">
+            <i class="fa-solid fa-magnifying-glass"></i> 
+        </div>
+        <a href="/Home/DangNhap" class="login">
+            <i class="fa-regular fa-circle-user"></i>
+        </a>
+        <a href="/Home/GioHang" class="cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+        
+    </div>
+</header>
+     <!--Login Form-->
+    <div class="login-form">
+        <h2>Đăng Nhập</h2>
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+            <input id="username" type="text" asp-for="Username" placeholder="Tên đăng nhập" required>
+            <span asp-validation-for="Username" class="text-danger"></span>
+            <input id="password" type="password" asp-for="Password" placeholder="Mật khẩu" required>
+            <span asp-validation-for="Password" class="text-danger"></span>
+            <button id="loginButton" type="submit">Đăng Nhập</button>
+             <p id="thongBao" aria-live="polite"></p>
+        </form>
+       <p>Bạn chưa có tài khoản? <a href="/Home/DangKy">Đăng ký ngay</a></p>
+       <p>Hoặc</p>
+         <div class="social-login">
+                <a href="https://www.facebook.com"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://accounts.google.com"><i class="fab fa-google"></i></a>
+          </div>
+    </div>
+<footer class="footer">
+       <div class="footer-section about">
+            <h3>VietLegacy</h3>
+            <p>VietLegacy là thương hiệu thời trang nổi tiếng với các sản phẩm chất lượng cao và thiết kế tối giản.</p>
+        </div>
+    <div class="footer-content">
+        <div class="footer-section links">
+            <h3>Hỗ Trợ Khách Hàng</h3>
+            <ul>
+                <li><a href="#">Chính Sách Đổi Trả</a></li>
+                <li><a href="#">Chính Sách Bảo Mật</a></li>
+                <li><a href="#">Chính Sách Bảo Hành</a></li>
+                <li><a href="#">Hướng Dẫn Mua Hàng</a></li>
+                
+            </ul>
+        </div>
+        <div class="footer-section information">
+            <h3>Thông Tin VietLegacy</h3>
+            <ul>
+                <li><a href="#">Về Chúng Tôi</a></li>
+                <li><a href="#">Hệ Thống Cửa Hàng</a></li>
+                <li><a href="#">Điều Khoản Dịch Vụ</a></li>
+                <li><a href="#">Tuyển Dụng</a></li>
+            </ul>
+        </div>
+        <div class="footer-section contact">
+            <h3>Kết Nối Với Chúng Tôi</h3>
+            <div class="social-icons">
+                <a href="https://www.facebook.com"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.tiktok.com"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="connect">
+            <a>Email: VietLegacy@gmail.com</a>
+            <a>Phone: +84 123 456 789</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

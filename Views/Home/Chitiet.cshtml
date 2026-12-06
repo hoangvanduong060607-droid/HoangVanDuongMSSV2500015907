@@ -1,0 +1,126 @@
+﻿@model VietLegacy.Models.Product
+@{
+    Layout = null;
+    var sizes = (Model.Sizes ?? string.Empty)
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var inStock = (Model.Quantity ?? 0) > 0;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Model.Name | VietLegacy</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/trangchu.css">
+    <link rel="stylesheet" href="/css/chitiet.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <a href="/Home/Trangchu" aria-label="Về trang chủ">
+                <img src="/images/logo.png" alt="Logo VietLegacy">
+                <h4>VietLegacy</h4>
+            </a>
+        </div>
+        <nav class="nav" aria-label="Điều hướng chính">
+            <a href="/Home/Trangchu">Trang Chủ</a>
+            <a href="/Home/Nam">Nam</a>
+            <a href="/Home/Nu">Nữ</a>
+            <a href="/Home/Phukien">Phụ Kiện</a>
+            <a href="/Home/Privacy">Thông Tin</a>
+        </nav>
+        <div class="header-login">
+            <div class="search">
+                <input type="search" placeholder="Tìm Kiếm" aria-label="Tìm kiếm sản phẩm">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <details class="account-dropdown">
+                    <summary class="account-user" title="@User.Identity.Name">
+                        <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+                        <span class="account-user-name">@User.Identity.Name</span>
+                        <i class="fa-solid fa-chevron-down account-dropdown-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="account-dropdown-panel">
+                        @if (User.HasClaim("IsAdmin", "True"))
+                        {
+                            <a href="/Admin/Products" class="account-dropdown-link admin-entry">
+                                <span class="admin-entry-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                                <span class="admin-entry-copy">
+                                    <strong>Quản trị cửa hàng</strong>
+                                    <small>Quản lý sản phẩm</small>
+                                </span>
+                                <i class="fa-solid fa-chevron-right admin-entry-arrow" aria-hidden="true"></i>
+                            </a>
+                        }
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="account-dropdown-link">
+                                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                                <span>Đăng xuất</span>
+                            </button>
+                        </form>
+                    </div>
+                </details>
+            }
+            else
+            {
+                <a href="/Account/Login" class="login" aria-label="Đăng nhập" title="Đăng nhập">
+                    <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+                </a>
+            }
+            <a href="/Home/GioHang" class="cart" aria-label="Giỏ hàng" title="Giỏ hàng">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="detail-page">
+        <div class="detail-grid">
+            <div class="detail-media">
+                <img src="@Model.Image" alt="@Model.Name">
+            </div>
+
+            <div class="detail-info">
+                <p class="eyebrow">@Model.Category</p>
+                <h1>@Model.Name</h1>
+                <p class="detail-price">@(Model.Price?.ToString("N0")) ₫</p>
+                <p class="detail-stock @(inStock ? "in" : "out")">
+                    @(inStock ? $"Còn {Model.Quantity} sản phẩm" : "Hết hàng")
+                </p>
+
+                <form asp-controller="Cart" asp-action="Add" method="post" class="detail-form">
+                    <input type="hidden" name="id" value="@Model.Id">
+
+                    @if (sizes.Length > 0)
+                    {
+                        <p class="detail-label">Chọn size</p>
+                        <div class="size-group" role="radiogroup" aria-label="Chọn size">
+                            @foreach (var s in sizes)
+                            {
+                                <label class="size-option">
+                                    <input type="radio" name="size" value="@s" required>
+                                    <span>@s</span>
+                                </label>
+                            }
+                        </div>
+                    }
+
+                    <p class="detail-label">Số lượng</p>
+                    <input class="detail-qty" type="number" name="quantity" value="1" min="1" max="@(Model.Quantity ?? 99)">
+
+                    <button type="submit" class="add-cart-btn detail-add" @(inStock ? "" : "disabled")>
+                        <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Thêm vào giỏ
+                    </button>
+                </form>
+
+                <a href="javascript:history.back()" class="detail-back">← Quay lại</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Copy nguyên khối <footer class="footer"> ... </footer> từ Nam.cshtml dán vào đây -->
+</body>
+</html>

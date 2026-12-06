@@ -1,0 +1,145 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời trang nữ | VietLegacy</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/trangchu.css">
+    <link rel="stylesheet" href="/css/nu.css">
+</head>
+<body class="women-page">
+    <header class="header">
+        <div class="brand">
+            <a href="/Home/Trangchu" aria-label="Về trang chủ">
+                <img src="/images/logo.png" alt="Logo VietLegacy">
+                <h4>VietLegacy</h4>
+            </a>
+        </div>
+        <nav class="nav" aria-label="Điều hướng chính">
+            <a href="/Home/Trangchu">Trang Chủ</a>
+            <a href="/Home/Nam">Nam</a>
+            <a href="/Home/Nu" aria-current="page">Nữ</a>
+            <a href="#">Phụ Kiện</a>
+            <a href="/Home/Privacy">Thông Tin</a>
+        </nav>
+        <div class="header-login">
+            <div class="search">
+                <input type="search" placeholder="Tìm Kiếm" aria-label="Tìm kiếm sản phẩm">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <details class="account-dropdown">
+                    <summary class="account-user" title="@User.Identity.Name">
+                        <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+                        <span class="account-user-name">@User.Identity.Name</span>
+                        <i class="fa-solid fa-chevron-down account-dropdown-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="account-dropdown-panel">
+                        @if (User.HasClaim("IsAdmin", "True"))
+                        {
+                            <a href="/Admin/Products" class="account-dropdown-link admin-entry">
+                                <span class="admin-entry-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                                <span class="admin-entry-copy">
+                                    <strong>Quản trị cửa hàng</strong>
+                                    <small>Quản lý sản phẩm</small>
+                                </span>
+                                <i class="fa-solid fa-chevron-right admin-entry-arrow" aria-hidden="true"></i>
+                            </a>
+                        }
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="account-dropdown-link">
+                                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                                <span>Đăng xuất</span>
+                            </button>
+                        </form>
+                    </div>
+                </details>
+            }
+            else
+            {
+                <a href="/Account/Login" class="login" aria-label="Đăng nhập"><i class="fa-regular fa-circle-user"></i></a>
+            }
+            <a href="#" class="cart" aria-label="Giỏ hàng"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
+        </div>
+    </header>
+
+    <main>
+        <section class="women-hero" aria-labelledby="women-title">
+            <img src="/images/banner3.png" alt="Bộ sưu tập thời trang nữ VietLegacy">
+            <div class="women-hero-content">
+                <p>BỘ SƯU TẬP NỮ</p>
+                <h1 id="women-title">Nét riêng trong từng phong cách</h1>
+                <a href="#products" class="banner-button">Khám phá ngay</a>
+            </div>
+        </section>
+
+        <section class="women-products" id="products" aria-labelledby="products-title">
+            <div class="section-heading">
+                <p class="eyebrow">VIETLEGACY WOMEN</p>
+                <h2 id="products-title">Sản phẩm nữ</h2>
+                <p>Khám phá những thiết kế dành cho phong cách riêng của bạn.</p>
+            </div>
+            <div class="product-grid">
+
+                @foreach (var item in Model)
+                {
+                    <article class="product-item">
+                        <a href="/Home/Chitiet/@item.Id">
+                            <img src="@item.Image" alt="@item.Name">
+                            <span>@item.Name</span>
+                            <strong>@(item.Price?.ToString("N0"))₫</strong>
+                        </a>
+                    </article>
+                }
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-section about">
+            <h3>VietLegacy</h3>
+            <p>VietLegacy là thương hiệu thời trang nổi tiếng với các sản phẩm chất lượng cao và thiết kế tối giản.</p>
+        </div>
+        <div class="footer-content">
+            <div class="footer-section links">
+                <h3>Hỗ Trợ Khách Hàng</h3>
+                <ul>
+                    <li><a href="#">Chính Sách Đổi Trả</a></li>
+                    <li><a href="#">Chính Sách Bảo Mật</a></li>
+                    <li><a href="#">Chính Sách Bảo Hành</a></li>
+                    <li><a href="#">Hướng Dẫn Mua Hàng</a></li>
+                </ul>
+            </div>
+            <div class="footer-section information">
+                <h3>Thông Tin VietLegacy</h3>
+                <ul>
+                    <li><a href="#">Về Chúng Tôi</a></li>
+                    <li><a href="#">Hệ Thống Cửa Hàng</a></li>
+                    <li><a href="#">Điều Khoản Dịch Vụ</a></li>
+                    <li><a href="#">Tuyển Dụng</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Kết Nối Với Chúng Tôi</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="connect">
+                    <a href="mailto:VietLegacy@gmail.com">Email: VietLegacy@gmail.com</a>
+                    <a href="tel:+84123456789">Phone: +84 123 456 789</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,204 @@
+﻿
+@model List<CartItem>
+@{
+    Layout = null;
+    var total = Model.Sum(i => i.Total);
+    var cartCount = Model.Sum(i => i.Quantity);
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng | VietLegacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/css/trangchu.css">
+    <link rel="stylesheet" href="/css/giohang.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <a href="/Home/Trangchu" aria-label="VietLegacy - Trang chủ">
+                <img src="/images/logo.png" alt="VietLegacy">
+                <h4>VietLegacy</h4>
+            </a>
+        </div>
+        <nav class="nav" aria-label="Điều hướng chính">
+            <a href="/Home/Trangchu">Trang Chủ</a>
+            <a href="/Home/Nam">Nam</a>
+            <a href="/Home/Nu">Nữ</a>
+            <a href="/Home/Phukien">Phụ Kiện</a>
+            <a href="#">Thông Tin</a>
+        </nav>
+        <div class="header-login">
+            <div class="search">
+                <input type="search" placeholder="Tìm Kiếm" aria-label="Tìm kiếm">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </div>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <details class="account-dropdown">
+                    <summary class="account-user" title="@User.Identity.Name">
+                        <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+                        <span class="account-user-name">@User.Identity.Name</span>
+                        <i class="fa-solid fa-chevron-down account-dropdown-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="account-dropdown-panel">
+                        @if (User.HasClaim("IsAdmin", "True"))
+                        {
+                            <a href="/Admin/Products" class="account-dropdown-link admin-entry">
+                                <span class="admin-entry-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                                <span class="admin-entry-copy">
+                                    <strong>Quản trị cửa hàng</strong>
+                                    <small>Quản lý sản phẩm</small>
+                                </span>
+                                <i class="fa-solid fa-chevron-right admin-entry-arrow" aria-hidden="true"></i>
+                            </a>
+                        }
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="account-dropdown-link" title="Đăng xuất">
+                                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                                <span>Đăng xuất</span>
+                            </button>
+                        </form>
+                    </div>
+                </details>
+            }
+            else
+            {
+                <a href="/Account/Login" class="login" aria-label="Đăng nhập">
+                    <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+                </a>
+            }
+
+            <a href="/Cart/Index" class="cart" aria-label="Giỏ hàng" aria-current="page">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                @if (cartCount > 0)
+                {
+                    <span class="cart-badge">@cartCount</span>
+                }
+            </a>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <h1>Giỏ Hàng</h1>
+        <div class="cart-layout">
+
+            @if (!Model.Any())
+            {
+                <section class="cart-empty" aria-labelledby="empty-cart-title">
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <h2 id="empty-cart-title">Giỏ hàng của bạn đang trống</h2>
+                    <p>Hãy khám phá các sản phẩm của VietLegacy và chọn món đồ bạn yêu thích nhé.</p>
+                    <a class="continue-shopping" href="/Home/Trangchu">Tiếp tục mua sắm</a>
+                </section>
+            }
+            else
+            {
+                <section class="cart-items" aria-label="Sản phẩm trong giỏ hàng">
+                    @foreach (var item in Model)
+                    {
+                        <article class="cart-item">
+    <a class="cart-item-image" href="/Home/Chitiet/@item.ProductId">
+        <img src="@item.Image" alt="@item.Name">
+    </a>
+
+    <div class="cart-item-info">
+        <h3>@item.Name</h3>
+        @if (!string.IsNullOrEmpty(item.Size))
+        {
+            <p class="cart-item-size">Size: @item.Size</p>
+        }
+        <p class="cart-item-price">@item.Price.ToString("N0") ₫</p>
+    </div>
+
+    <form asp-controller="Cart" asp-action="Update" method="post" class="cart-item-qty">
+        <input type="hidden" name="id" value="@item.ProductId">
+        <input type="hidden" name="size" value="@item.Size">
+        <button type="submit" name="quantity" value="@(item.Quantity - 1)" aria-label="Giảm số lượng">−</button>
+        <span>@item.Quantity</span>
+        <button type="submit" name="quantity" value="@(item.Quantity + 1)" aria-label="Tăng số lượng">+</button>
+    </form>
+
+    <span class="cart-item-total">@item.Total.ToString("N0") ₫</span>
+
+    <form asp-controller="Cart" asp-action="Remove" method="post" class="cart-item-remove">
+        <input type="hidden" name="id" value="@item.ProductId">
+        <input type="hidden" name="size" value="@item.Size">
+        <button type="submit" aria-label="Xóa khỏi giỏ hàng"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+    </form>
+</article>
+                    }
+                </section>
+            }
+
+            <aside class="cart-summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Tóm Tắt Đơn Hàng</h2>
+                <div class="summary-row">
+                    <span>Tạm tính</span>
+                    <span>@total.ToString("N0") ₫</span>
+                </div>
+                <div class="summary-row">
+                    <span>Phí vận chuyển</span>
+                    <span>Tính khi thanh toán</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <strong>Tổng cộng</strong>
+                    <strong>@total.ToString("N0") ₫</strong>
+                </div>
+                <button class="checkout-button" type="button" disabled>Tiến Hành Thanh Toán</button>
+
+                @if (Model.Any())
+                {
+                    <form asp-controller="Cart" asp-action="Clear" method="post" class="clear-cart-form">
+                        <button type="submit" class="clear-cart-button">Xóa toàn bộ giỏ hàng</button>
+                    </form>
+                }
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-section about">
+            <h3>VietLegacy</h3>
+            <p>VietLegacy là thương hiệu thời trang nổi tiếng với các sản phẩm chất lượng cao và thiết kế tối giản.</p>
+        </div>
+        <div class="footer-content">
+            <div class="footer-section links">
+                <h3>Hỗ Trợ Khách Hàng</h3>
+                <ul>
+                    <li><a href="#">Chính Sách Đổi Trả</a></li>
+                    <li><a href="#">Chính Sách Bảo Mật</a></li>
+                    <li><a href="#">Chính Sách Bảo Hành</a></li>
+                    <li><a href="#">Hướng Dẫn Mua Hàng</a></li>
+                </ul>
+            </div>
+            <div class="footer-section information">
+                <h3>Thông Tin VietLegacy</h3>
+                <ul>
+                    <li><a href="#">Về Chúng Tôi</a></li>
+                    <li><a href="#">Hệ Thống Cửa Hàng</a></li>
+                    <li><a href="#">Điều Khoản Dịch Vụ</a></li>
+                    <li><a href="#">Tuyển Dụng</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Kết Nối Với Chúng Tôi</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="connect">
+                    <a href="mailto:VietLegacy@gmail.com">Email: VietLegacy@gmail.com</a>
+                    <a href="tel:+84123456789">Phone: +84 123 456 789</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

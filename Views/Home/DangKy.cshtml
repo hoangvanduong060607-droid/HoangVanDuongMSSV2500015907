@@ -1,0 +1,97 @@
+﻿@model VietLegacy.ViewModels.RegisterViewModel
+@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#783f32">
+    <title>Đăng ký | VietLegacy</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/dangky.css">
+    <script src="../assets/js/dangky.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="trangchu.html" aria-label="VietLegacy - Trang chủ">
+            <img src="/images/logo.png" alt="">
+            <span>VietLegacy</span>
+        </a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+            <a href="trangchu.html">Trang chủ</a>
+            <a href="#nam">Nam</a>
+            <a href="#nu">Nữ</a>
+            <a href="#phu-kien">Phụ kiện</a>
+            <a href="thongtin.html">Thông tin</a>
+        </nav>
+        <div class="header-actions">
+            <form asp-controller="Account" asp-action="Register" method="post">
+                <input type="search" name="q" placeholder="Tìm kiếm" aria-label="Tìm kiếm">
+                <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+            <a class="icon-link" href="/Home/DangNhap" aria-label="Đăng nhập"><i class="fa-regular fa-circle-user"></i></a>
+            <a class="icon-link" href="/Home/GioHang" aria-label="Giỏ hàng"><i class="fa-solid fa-bag-shopping"></i></a>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="register-card" aria-labelledby="register-title">
+            <div class="card-heading">
+                <span class="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI VIETLEGACY</span>
+                <h1 id="register-title">Tạo tài khoản</h1>
+                <p>Đăng ký để khám phá những thiết kế dành riêng cho bạn.</p>
+            </div>
+
+            <form id="registerForm" asp-controller="Account" asp-action="Register" method="post">
+                <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+                <div class="field">
+                    <label for="email">Địa chỉ email</label>
+                    <input id="email" type="email" asp-for="Email" placeholder="ban@example.com" autocomplete="email" required aria-describedby="emailError">
+                    <small class="field-error" id="emailError" aria-live="polite" asp-validation-for="Email"></small>
+                </div>
+                <div class="field">
+                    <label for="phone">Số điện thoại</label>
+                    <input id="phone" type="tel" asp-for="Phone" placeholder="0912 345 678" autocomplete="tel" inputmode="numeric" required aria-describedby="phoneError">
+                    <small class="field-error" id="phoneError" aria-live="polite" asp-validation-for="Phone"></small>
+                </div>
+                <div class="field">
+                    <label for="username">Tên đăng nhập</label>
+                    <input id="username" type="text" asp-for="Username" placeholder="Tên bạn muốn sử dụng" autocomplete="username" required aria-describedby="usernameError">
+                    <small class="field-error" id="usernameError" aria-live="polite" asp-validation-for="Username"></small>
+                </div>
+                <div class="field">
+                    <label for="password">Mật khẩu</label>
+                    <input id="password" type="password" asp-for="Password" placeholder="Ít nhất 8 ký tự" autocomplete="new-password" minlength="8" required aria-describedby="passwordError">
+                    <small class="field-error" id="passwordError" aria-live="polite" asp-validation-for="Password"></small>
+                </div>
+                <div class="field">
+                    <label for="confirm_password">Xác nhận mật khẩu</label>
+                    <input id="confirm_password" type="password" asp-for="ConfirmPassword" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required aria-describedby="confirmPasswordError">
+                    <small class="field-error" id="confirmPasswordError" aria-live="polite" asp-validation-for="ConfirmPassword"></small>
+                </div>
+                <button class="submit-button" type="submit">Tạo tài khoản <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+
+            <p class="login-prompt">Bạn đã có tài khoản? <a href="/Account/Login">Đăng nhập</a></p>
+            <p class="terms">Bằng việc đăng ký, bạn đồng ý với <a href="#dieu-khoan">Điều khoản dịch vụ</a> và <a href="#bao-mat">Chính sách bảo mật</a> của chúng tôi.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="trangchu.html">VietLegacy</a>
+        <p>Phong cách bền vững, dấu ấn của riêng bạn.</p>
+        <div class="footer-links">
+            <a href="thongtin.html">Về chúng tôi</a>
+            <a href="#chinh-sach">Chính sách</a>
+            <a href="mailto:VietLegacy@gmail.com">Liên hệ</a>
+        </div>
+        <small>© 2026 VietLegacy. All rights reserved.</small>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>
+

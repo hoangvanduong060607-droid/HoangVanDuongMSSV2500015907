@@ -1,0 +1,44 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] | Quản trị VietLegacy</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+    <header class="admin-topbar">
+        <a class="admin-brand" href="/Home/Trangchu" aria-label="VietLegacy - về cửa hàng">
+            <img src="/images/logo.png" alt="">
+            <span>VietLegacy</span>
+        </a>
+        <div class="admin-topbar-actions">
+            <span class="admin-role"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Quản trị</span>
+            <a class="store-link" href="/Home/Trangchu"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Về cửa hàng</a>
+        </div>
+    </header>
+
+    <div class="admin-shell">
+        <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+            <p class="sidebar-label">QUẢN LÝ</p>
+            <a class="sidebar-link" href="/Admin/Products"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Tổng quan</span></a>
+            <a class="sidebar-link active" href="/Admin/Products"><i class="fa-solid fa-box-open" aria-hidden="true"></i><span>Sản phẩm</span></a>
+            <a class="sidebar-link" href="#"><i class="fa-solid fa-receipt" aria-hidden="true"></i><span>Đơn hàng</span></a>
+            <a class="sidebar-link" href="#"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Người dùng</span></a>
+            <div class="sidebar-note">
+                <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>
+                <p>Giao diện quản trị VietLegacy</p>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="admin-footer">© 2026 VietLegacy <span>•</span> Giao diện quản trị</footer>
+</body>
+</html>

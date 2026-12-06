@@ -1,0 +1,32 @@
+@model VietLegacy.Models.Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<section class="admin-panel">
+    <div class="panel-heading">
+        <div><p class="eyebrow">DANH MỤC</p><h2>Xóa sản phẩm</h2></div>
+    </div>
+
+    <div class="confirm-box">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p>Bạn có chắc muốn xóa sản phẩm này? Hành động không thể hoàn tác.</p>
+    </div>
+
+    <div class="detail-layout">
+        <img class="detail-image" src="@Model.Image" alt="@Model.Name">
+        <dl class="detail-list">
+            <dt>Mã sản phẩm</dt><dd>#@Model.Id</dd>
+            <dt>Tên</dt><dd>@Model.Name</dd>
+            <dt>Danh mục</dt><dd>@Model.Category</dd>
+            <dt>Giá</dt><dd>@(Model.Price?.ToString("N0"))₫</dd>
+            <dt>Tồn kho</dt><dd>@Model.Quantity</dd>
+        </dl>
+    </div>
+
+    <form asp-action="Delete" method="post" class="form-actions">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="panel-action danger"><i class="fa-solid fa-trash" aria-hidden="true"></i> Xác nhận xóa</button>
+        <a asp-action="Index" class="panel-action secondary">Hủy</a>
+    </form>
+</section>

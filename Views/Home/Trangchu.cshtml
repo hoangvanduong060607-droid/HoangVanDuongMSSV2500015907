@@ -1,0 +1,187 @@
+﻿@model IEnumerable<VietLegacy.Models.Product>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VietLegacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" type="text/css" href="/css/trangchu.css" />
+    <script src="footballjerseydemo.js" defer></script>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+
+</head>
+<body class="home-page">
+    <header class="header">
+        <div class="brand">
+            <a href="../html/trangchu.html" alt="logo">
+                <img src="/images/logo.png" alt="logo">
+                <h4>VietLegacy</h4>
+            </a>
+        </div>
+        <!--Menu-->
+        <nav class="nav">
+            <a href="#">Trang Chủ</a>
+            <a href="/Home/Nam">Nam</a>
+            <a href="/Home/Nu">Nữ</a>
+            <a href="#">Phụ Kiện</a>
+            <a href="../html/thongtin.html">Thông Tin</a>
+        </nav>
+        <!--Đăng nhập-->
+        <div class="header-login">
+            <div class="search">
+                <input placeholder="Tìm Kiếm">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <details class="account-dropdown">
+                    <summary class="account-user" title="@User.Identity.Name">
+                        <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+                        <span class="account-user-name">@User.Identity.Name</span>
+                        <i class="fa-solid fa-chevron-down account-dropdown-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="account-dropdown-panel">
+                        @if (User.HasClaim("IsAdmin", "True"))
+                        {
+                            <a href="/Admin/Products" class="account-dropdown-link admin-entry">
+                                <span class="admin-entry-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                                <span class="admin-entry-copy">
+                                    <strong>Quản trị cửa hàng</strong>
+                                    <small>Quản lý sản phẩm</small>
+                                </span>
+                                <i class="fa-solid fa-chevron-right admin-entry-arrow" aria-hidden="true"></i>
+                            </a>
+                        }
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="account-dropdown-link">
+                                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                                <span>Đăng xuất</span>
+                            </button>
+                        </form>
+                    </div>
+                </details>
+            }
+            else
+            {
+                <a href="/Account/Login" class="login" aria-label="Đăng nhập"><i class="fa-regular fa-circle-user"></i></a>
+            }
+            <a href="/Home/GioHang" class="cart" aria-label="Giỏ hàng" title="Giỏ hàng">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+
+        </div>
+    </header>
+    <!--Banner-->
+    <section class="banner">
+        <img src="/images/banner1.png" class="banner-img">
+        <p1>New Collection</p1>
+        <div class="banner-text">
+            <a href="#" class="banner-button">
+                Bộ Sưu Tập Nam
+            </a>
+        </div>
+    </section>
+    <!--Best Seller-->
+    <section class="best-seller">
+        <strong>BEST SELLER</strong>
+        <div class="product-grid">
+           @foreach (var item in Model.OrderBy(p => p.Id).Take(4))
+                {
+                 <div class ="product-item">
+                    <a href ="/Home/Chitiet/@item.Id">
+                      <img src ="@item.Image" alt ="@item.Name"/>
+                    </a>
+</div>
+                }
+            </div>
+    </section>
+    <article class="new-arrivals">
+        <strong>NEW ARRIVALS</strong>
+        <div class="product-grid">
+          @foreach (var item in Model.OrderBy(p => p.Id).Take(4))
+                {
+                    <div class="product-item">
+                        <a href="/Home/Chitiet/@item.Id">
+                            <img src="@item.Image" alt="@item.Name" />
+                        </a>
+                    </div>
+                }
+            </div>
+
+
+    </article>
+    <!--Banner2-->
+    <article class="banner2">
+        <img src="/images/banner3.png" class="banner-img">
+        <p2>New Collection</p2>
+        <div class="banner-text2">
+            <a href="/Home/Nu" class="banner-button2">
+                Bộ Sưu Tập Nữ
+            </a>
+        </div>
+    </article>
+    <aside class="explore">
+        <strong>EXPLORE</strong>
+        <div class="explore-grid">
+            <div class="product-item">
+                <a href="#"><img src="/images/gift.png" alt="Gift"><span>Quà Tặng</span></a>
+
+            </div>
+
+            <div class="product-item">
+                <a href="#"><img src="/images/vu.png" alt="Cá nhân hóa"><span>Dấu Ấn Riêng</span></a>
+
+            </div>
+            <div class="product-item">
+                <a href="#"><img src="/images/store.png" alt="Chi nhánh"><span>Hệ Thống Cửa Hàng</span></a>
+
+            </div>
+        </div>
+    </aside>
+    <footer class="footer">
+        <div class="footer-section about">
+            <h3>VietLegacy</h3>
+            <p>VietLegacy là thương hiệu thời trang nổi tiếng với các sản phẩm chất lượng cao và thiết kế tối giản.</p>
+        </div>
+        <div class="footer-content">
+            <div class="footer-section links">
+                <h3>Hỗ Trợ Khách Hàng</h3>
+                <ul>
+                    <li><a href="#">Chính Sách Đổi Trả</a></li>
+                    <li><a href="#">Chính Sách Bảo Mật</a></li>
+                    <li><a href="#">Chính Sách Bảo Hành</a></li>
+                    <li><a href="#">Hướng Dẫn Mua Hàng</a></li>
+
+                </ul>
+            </div>
+            <div class="footer-section information">
+
+                <h3>Thông Tin VietLegacy</h3>
+                <ul>
+                    <li><a href="#">Về Chúng Tôi</a></li>
+                    <li><a href="#">Hệ Thống Cửa Hàng</a></li>
+                    <li><a href="#">Điều Khoản Dịch Vụ</a></li>
+                    <li><a href="#">Tuyển Dụng</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Kết Nối Với Chúng Tôi</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="connect">
+                    <a>Email: VietLegacy@gmail.com</a>
+                    <a>Phone: +84 123 456 789</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

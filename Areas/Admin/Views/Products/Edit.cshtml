@@ -1,0 +1,53 @@
+@model VietLegacy.Models.Product
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<section class="admin-panel">
+    <div class="panel-heading">
+        <div><p class="eyebrow">DANH MỤC</p><h2>Sửa sản phẩm #@Model.Id</h2></div>
+        <a asp-action="Index" class="panel-action secondary">Quay lại</a>
+    </div>
+
+    <form asp-action="Edit" method="post" class="admin-form">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-field">
+            <label asp-for="Name">Tên sản phẩm</label>
+            <input asp-for="Name" placeholder="Tên sản phẩm">
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="Price">Giá (₫)</label>
+            <input asp-for="Price" type="number">
+            <span asp-validation-for="Price" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="Quantity">Số lượng</label>
+            <input asp-for="Quantity" type="number">
+            <span asp-validation-for="Quantity" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="Image">Đường dẫn ảnh</label>
+            <input asp-for="Image" placeholder="/images/ten-file.jpg">
+            <span asp-validation-for="Image" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="Category">Loại</label>
+            <select asp-for="Category">
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Phụ kiện">Phụ kiện</option>
+            </select>
+            <span asp-validation-for="Category" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="Sizes">Size (cách nhau bằng dấu phẩy)</label>
+            <input asp-for="Sizes" placeholder="S,M,L,XL">
+            <span asp-validation-for="Sizes" class="field-error"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="panel-action"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Lưu thay đổi</button>
+        </div>
+    </form>
+</section>

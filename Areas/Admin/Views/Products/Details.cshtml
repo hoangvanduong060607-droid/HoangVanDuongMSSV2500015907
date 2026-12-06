@@ -1,0 +1,28 @@
+@model VietLegacy.Models.Product
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+<section class="admin-panel">
+    <div class="panel-heading">
+        <div><p class="eyebrow">DANH MỤC</p><h2>Chi tiết sản phẩm</h2></div>
+        <a asp-action="Index" class="panel-action secondary">Quay lại</a>
+    </div>
+
+    <div class="detail-layout">
+        <img class="detail-image" src="@Model.Image" alt="@Model.Name">
+        <dl class="detail-list">
+            <dt>Mã sản phẩm</dt><dd>#@Model.Id</dd>
+            <dt>Tên</dt><dd>@Model.Name</dd>
+            <dt>Danh mục</dt><dd>@Model.Category</dd>
+            <dt>Giá</dt><dd>@(Model.Price?.ToString("N0"))₫</dd>
+            <dt>Tồn kho</dt><dd>@Model.Quantity</dd>
+            <dt>Đường dẫn ảnh</dt><dd>@Model.Image</dd>
+        </dl>
+    </div>
+
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="panel-action"><i class="fa-solid fa-pen" aria-hidden="true"></i> Sửa</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="panel-action danger"><i class="fa-solid fa-trash" aria-hidden="true"></i> Xóa</a>
+    </div>
+</section>

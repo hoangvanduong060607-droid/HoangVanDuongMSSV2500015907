@@ -1,0 +1,76 @@
+@model IEnumerable<VietLegacy.Models.Product>
+@{
+    ViewData["Title"] = "Sản phẩm";
+    var currentUser = User.Identity?.IsAuthenticated == true ? User.Identity.Name : "Quản trị viên";
+}
+
+<section class="welcome-panel">
+    <div>
+        <p class="eyebrow">BẢNG ĐIỀU KHIỂN</p>
+        <h1>Xin chào, @currentUser</h1>
+        <p>Quản lý hoạt động cửa hàng VietLegacy tại một nơi.</p>
+    </div>
+    <div class="welcome-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></div>
+</section>
+
+<section class="stat-grid" aria-label="Tổng quan cửa hàng">
+    <article class="stat-card">
+        <span class="stat-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
+        <div><p>Sản phẩm</p><strong>@Model.Count()</strong><small>Đang có trong cửa hàng</small></div>
+    </article>
+    <article class="stat-card">
+        <span class="stat-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+        <div><p>Đơn hàng</p><strong>—</strong><small>Chưa có dữ liệu</small></div>
+    </article>
+    <article class="stat-card">
+        <span class="stat-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+        <div><p>Người dùng</p><strong>—</strong><small>Chưa có dữ liệu</small></div>
+    </article>
+    <article class="stat-card">
+        <span class="stat-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
+        <div><p>Doanh thu</p><strong>—</strong><small>Chưa có dữ liệu</small></div>
+    </article>
+</section>
+
+<section class="admin-panel" id="products">
+    <div class="panel-heading">
+        <div><p class="eyebrow">DANH MỤC</p><h2>Sản phẩm</h2></div>
+        <a asp-action="Create" class="panel-action"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm sản phẩm</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Sản phẩm</th><th>Mã</th><th>Danh mục</th><th>Giá</th><th>Tồn kho</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td class="empty-state" colspan="6"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><span>Chưa có sản phẩm nào</span></td></tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="@item.Image" alt="@item.Name">
+                                    <span>@item.Name</span>
+                                </div>
+                            </td>
+                            <td>#@item.Id</td>
+                            <td>@item.Category</td>
+                            <td>@(item.Price?.ToString("N0"))₫</td>
+                            <td>@item.Quantity</td>
+                            <td class="row-actions">
+                                <a asp-action="Edit" asp-route-id="@item.Id" title="Sửa"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
+                                <a asp-action="Details" asp-route-id="@item.Id" title="Chi tiết"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" title="Xóa"><i class="fa-solid fa-trash" aria-hidden="true"></i></a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
